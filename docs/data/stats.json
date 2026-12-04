@@ -1,4 +1,10 @@
 {
-  "status": "pending",
-  "note": "waiting for first pipeline run"
+  "status": "ok",
+  "fetched_at": "2026-12-04T17:54:04.255102+00:00",
+  "channel": {
+    "subscribers": 1,
+    "total_views": 0,
+    "video_count": 0
+  },
+  "videos": []
 }
