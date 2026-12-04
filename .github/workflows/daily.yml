@@ -1,0 +1,84 @@
+name: Daily video pipeline
+
+on:
+  schedule:
+    # 06:00 UTC = 08:00 Africa/Cairo
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Video topic slug'
+        required: false
+        default: 'sampoong'
+      privacy:
+        description: 'YouTube privacy status'
+        required: false
+        default: 'unlisted'
+        type: choice
+        options:
+          - unlisted
+          - private
+          - public
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Render video
+        run: python render/render.py --topic "${{ github.event.inputs.topic || 'sampoong' }}" --out build/video.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: build/video.mp4
+
+  upload-youtube:
+    needs: render
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: video
+          path: build
+      - name: Upload to YouTube
+        if: env.YT_CLIENT_ID != ''
+        run: python scripts/youtube_upload.py --file build/video.mp4 --privacy "${{ github.event.inputs.privacy || 'unlisted' }}"
+      - name: Skip notice
+        if: env.YT_CLIENT_ID == ''
+        run: echo "YouTube secrets not configured yet; skipping upload."
+
+  stats:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch YouTube stats
+        run: python scripts/youtube_stats.py --out docs/data/stats.json
+      - name: Commit dashboard data
+        run: |
+          git config user.name "pipeline-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/data
+          git commit -m "Update stats $(date -u +%F)" || echo "no changes"
+          git push
