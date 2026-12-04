@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم في القنوات</title>
+<style>
+  :root { --bg:#0b1020; --card:#151c33; --line:#232c4d; --txt:#e8ecf8; --dim:#8b95b8; --accent:#5b8cff; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:linear-gradient(180deg,#0b1020,#101736); color:var(--txt);
+         font-family:"Segoe UI",Tahoma,sans-serif; min-height:100vh; padding:24px; }
+  h1 { font-size:26px; margin-bottom:4px; }
+  .sub { color:var(--dim); font-size:14px; margin-bottom:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; max-width:1000px; margin:auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .card h2 { font-size:15px; color:var(--dim); margin-bottom:8px; font-weight:600; }
+  .big { font-size:30px; font-weight:700; color:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { padding:8px; text-align:right; border-bottom:1px solid var(--line); }
+  th { color:var(--dim); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  .wide { grid-column:1/-1; }
+  .badge { display:inline-block; font-size:12px; padding:2px 10px; border-radius:20px;
+           background:#1c2a55; color:var(--accent); }
+  .muted { color:var(--dim); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="wide">
+    <h1>لوحة التحكم في كل قنواتك</h1>
+    <div class="sub">آخر تحديث: <span id="updated">-</span> <span class="badge">يوميًا تلقائي</span></div>
+  </div>
+  <div class="card"><h2>مشتركين يوتيوب</h2><div class="big" id="subs">-</div></div>
+  <div class="card"><h2>إجمالي المشاهدات</h2><div class="big" id="views">-</div></div>
+  <div class="card"><h2>عدد الفيديوهات</h2><div class="big" id="vcount">-</div></div>
+  <div class="card wide"><h2>أداء كل فيديو</h2>
+    <table><thead><tr><th>الفيديو</th><th>مشاهدات</th><th>لايكات</th><th>تعليقات</th><th>النشر</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="5" class="muted">في انتظار أول تشغيل...</td></tr></tbody></table>
+  </div>
+  <div class="card"><h2>تيك توك</h2><div class="muted">قريبًا - بعد اعتماد التطبيق</div></div>
+  <div class="card"><h2>فيسبوك - Beam Services</h2><div class="muted">قريبًا - بعد ربط تطبيق Meta</div></div>
+  <div class="card wide"><h2>التنبيهات</h2><div class="muted" id="alerts">لا توجد تنبيهات.</div></div>
+</div>
+<script>
+fetch('./data/stats.json').then(r=>r.json()).then(d=>{
+  if(d.status!=='ok'){ document.getElementById('updated').textContent='بانتظار الإعداد'; return; }
+  document.getElementById('updated').textContent=new Date(d.fetched_at).toLocaleString('ar-EG');
+  document.getElementById('subs').textContent=d.channel.subscribers.toLocaleString('ar-EG');
+  document.getElementById('views').textContent=d.channel.total_views.toLocaleString('ar-EG');
+  document.getElementById('vcount').textContent=d.channel.video_count.toLocaleString('ar-EG');
+  document.getElementById('rows').innerHTML=d.videos.map(v=>
+    `<tr><td><a href="${v.url}">${v.title}</a></td><td>${v.views.toLocaleString('ar-EG')}</td>`+
+    `<td>${v.likes.toLocaleString('ar-EG')}</td><td>${v.comments.toLocaleString('ar-EG')}</td>`+
+    `<td>${new Date(v.published_at).toLocaleDateString('ar-EG')}</td></tr>`).join('') ||
+    '<tr><td colspan="5" class="muted">لا توجد فيديوهات بعد.</td></tr>';
+}).catch(()=>{ document.getElementById('updated').textContent='تعذر التحميل'; });
+</script>
+</body>
+</html>
