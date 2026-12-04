@@ -1,10 +1,20 @@
 {
   "status": "ok",
-  "fetched_at": "2026-12-04T17:54:04.255102+00:00",
+  "fetched_at": "2026-12-04T17:56:32.507126+00:00",
   "channel": {
     "subscribers": 1,
     "total_views": 0,
     "video_count": 0
   },
-  "videos": []
+  "videos": [
+    {
+      "id": "g3mzERF61LU",
+      "title": "video",
+      "published_at": "2026-12-04T17:54:33Z",
+      "url": "https://www.youtube.com/watch?v=g3mzERF61LU",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    }
+  ]
 }
