@@ -1,19 +1,100 @@
 {
   "status": "ok",
-  "fetched_at": "2026-12-04T17:56:32.507126+00:00",
+  "fetched_at": "2026-12-05T06:51:31.178971+00:00",
   "channel": {
-    "subscribers": 1,
+    "subscribers": 6,
     "total_views": 0,
-    "video_count": 0
+    "video_count": 9
   },
   "videos": [
+    {
+      "id": "JBWfTvvkzL0",
+      "title": "حريق كوكوانات جروف في بوسطن 1942: الباب الدوار القاتل | BEAM",
+      "published_at": "2026-12-04T20:13:17Z",
+      "url": "https://www.youtube.com/watch?v=JBWfTvvkzL0",
+      "views": 3,
+      "likes": 1,
+      "comments": 0
+    },
+    {
+      "id": "3CEexrgbme8",
+      "title": "حريق فندق دوبونت بلازا في بورتوريكو 1986: مدخنة البهو | BEAM",
+      "published_at": "2026-12-04T20:12:15Z",
+      "url": "https://www.youtube.com/watch?v=3CEexrgbme8",
+      "views": 4,
+      "likes": 1,
+      "comments": 0
+    },
+    {
+      "id": "6OVzeLgGgQo",
+      "title": "حريق ملهى ستيشن في رود آيلاند 2003: رغوة قابلة للاشتعال | BEAM",
+      "published_at": "2026-12-04T20:11:26Z",
+      "url": "https://www.youtube.com/watch?v=6OVzeLgGgQo",
+      "views": 6,
+      "likes": 2,
+      "comments": 0
+    },
+    {
+      "id": "1Df3yAfkfvw",
+      "title": "برج ووكي توكي في لندن: واجهة تحرق السيارات بالشمس | BEAM",
+      "published_at": "2026-12-04T20:09:58Z",
+      "url": "https://www.youtube.com/watch?v=1Df3yAfkfvw",
+      "views": 5,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "mxC_MpRNZyg",
+      "title": "انهيار ممر فندق هايات ريجنسي في كانساس سيتي: خطأ في وصلة | BEAM",
+      "published_at": "2026-12-04T20:09:13Z",
+      "url": "https://www.youtube.com/watch?v=mxC_MpRNZyg",
+      "views": 4,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "aeI6S78wKEo",
+      "title": "حريق كينجز كروس في لندن 1987: شحم تحت سلم خشبي وكارثة | BEAM",
+      "published_at": "2026-12-04T20:08:14Z",
+      "url": "https://www.youtube.com/watch?v=aeI6S78wKEo",
+      "views": 3,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "ozHyepnrJMc",
+      "title": "انهيار أبراج شامبلين ساوث في ميامي: سر بلاطة حمام السباحة | BEAM",
+      "published_at": "2026-12-04T20:07:09Z",
+      "url": "https://www.youtube.com/watch?v=ozHyepnrJMc",
+      "views": 55,
+      "likes": 1,
+      "comments": 0
+    },
+    {
+      "id": "jyHELuDdeHQ",
+      "title": "حريق برج وندسور في مدريد: لماذا انهار الجزء العلوي؟ | BEAM",
+      "published_at": "2026-12-04T20:05:57Z",
+      "url": "https://www.youtube.com/watch?v=jyHELuDdeHQ",
+      "views": 26,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "uwhyZj6dKT8",
+      "title": "انهيار مجمع سامبونج التجاري: كارثة هندسية كان ممكن تتفادى | BEAM",
+      "published_at": "2026-12-04T19:54:57Z",
+      "url": "https://www.youtube.com/watch?v=uwhyZj6dKT8",
+      "views": 1124,
+      "likes": 16,
+      "comments": 0
+    },
     {
       "id": "g3mzERF61LU",
       "title": "video",
       "published_at": "2026-12-04T17:54:33Z",
       "url": "https://www.youtube.com/watch?v=g3mzERF61LU",
-      "views": 0,
-      "likes": 0,
+      "views": 2,
+      "likes": 1,
       "comments": 0
     }
   ]
